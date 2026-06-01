@@ -1,0 +1,16 @@
+# --- Acquisition / construction du corpus ---
+requests>=2.31
+beautifulsoup4>=4.12
+pyyaml>=6.0
+pdfplumber>=0.11
+
+# --- Classification automatique (few-shot via OpenRouter) ---
+openai>=1.0          # client compatible OpenRouter (base_url openrouter.ai)
+
+# --- Analyse statistique et figures ---
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+
+# --- Tests ---
+pytest>=8.0

@@ -1,0 +1,126 @@
+# =====================================================================
+# Manifeste du corpus PFAS France / États-Unis
+# Unité d'analyse : la prise de parole d'un parlementaire.
+# Genre unique retenu : délibération parlementaire entre élus
+#   (examen en commission + séance publique / floor debate).
+# Les auditions, rapports et avis d'agences sont HORS corpus primaire.
+# =====================================================================
+
+documents:
+
+  # ----------------------------- FRANCE -----------------------------
+  - doc_id: FR_AN_COM_2024-03-27
+    pays: FR
+    langue: fr
+    date: 2024-03-27
+    chambre: assemblee_nationale
+    genre: commission
+    legislature: "16"
+    parser: an_commission
+    pfas_only: true
+    # Accès via le dossier législatif (onglet « travaux de la commission ») :
+    url: https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L16S2024PO419865N048.html
+
+  - doc_id: FR_AN_SEANCE1_2024-04-04
+    pays: FR
+    langue: fr
+    date: 2024-04-04
+    chambre: assemblee_nationale
+    genre: seance
+    legislature: "16"
+    parser: an_seance
+    pfas_only: true
+    url: https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2023-2024/premiere-seance-du-jeudi-04-avril-2024
+
+  - doc_id: FR_AN_SEANCE2_2024-04-04
+    pays: FR
+    langue: fr
+    date: 2024-04-04
+    chambre: assemblee_nationale
+    genre: seance
+    legislature: "16"
+    parser: an_seance
+    pfas_only: false
+    url: https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/seance/session-ordinaire-de-2023-2024/deuxieme-seance-du-jeudi-04-avril-2024
+
+  - doc_id: FR_SENAT_COM_2024-05-20
+    pays: FR
+    langue: fr
+    date: 2024-05-22
+    chambre: senat
+    genre: commission
+    legislature: na
+    parser: senat_commission
+    pfas_only: false
+    url: https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2024-2025/premiere-seance-du-jeudi-20-fevrier-2025
+
+  - doc_id: FR_SENAT_SEANCE_2024-05-30
+    pays: FR
+    langue: fr
+    date: 2024-05-30
+    chambre: senat
+    genre: seance
+    legislature: na
+    parser: senat_seance
+    pfas_only: false
+    # URL de séance à confirmer depuis le dossier législatif Sénat (séance du 30/05/2024) :
+    url: https://www.senat.fr/seances/s202405/s20240530/s20240530_mono.html
+
+  - doc_id: FR_AN_COM_2025-02-12
+    pays: FR
+    langue: fr
+    date: 2025-02-12
+    chambre: assemblee_nationale
+    genre: commission
+    legislature: "17"
+    parser: an_commission
+    pfas_only: true
+    url: https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/cion-dvp/l17cion-dvp2425028_compte-rendu.pdf
+
+  - doc_id: FR_AN_SEANCE_2025-02-20
+    pays: FR
+    langue: fr
+    date: 2025-02-20
+    chambre: assemblee_nationale
+    genre: seance
+    legislature: "17"
+    parser: an_seance
+    pfas_only: true
+    # URL de séance à confirmer depuis le dossier législatif 17e lég. (séance du 20/02/2025) :
+    url: https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2024-2025/premiere-seance-du-jeudi-20-fevrier-2025
+
+  # -------------------------- ÉTATS-UNIS ----------------------------
+  - doc_id: US_HOUSE_HR2467_2021-07-21
+    pays: US
+    langue: en
+    date: 2021-07-21
+    chambre: house
+    genre: seance          # floor debate (general debate, H.R. 2467)
+    legislature: "117"
+    parser: congressional_record
+    pfas_only: true
+    url: https://www.govinfo.gov/content/pkg/CREC-2021-07-21/html/CREC-2021-07-21-pt1-PgH3770.htm
+
+  - doc_id: US_HOUSE_HR2467_2021-07-20
+    pays: US
+    langue: en
+    date: 2021-07-20
+    chambre: house
+    genre: seance          # rule + amendments debate, H.R. 2467
+    legislature: "117"
+    parser: congressional_record
+    pfas_only: false
+    url: https://www.govinfo.gov/content/pkg/CREC-2021-07-20/html/CREC-2021-07-20-pt1-PgH3708.htm
+
+  - doc_id: US_HOUSE_HR535_2020-01-10
+    pays: US
+    langue: en
+    date: 2020-01-10
+    chambre: house
+    genre: seance          # floor debate, H.R. 535 (PFAS Action Act of 2019)
+    legislature: "116"
+    parser: congressional_record
+    pfas_only: true
+    # URL CR exacte à récupérer depuis le dossier H.R.535 (onglet Actions) :
+    date: 2020-01-09
+    url: https://www.govinfo.gov/content/pkg/CREC-2020-01-09/html/CREC-2020-01-09-pt1-PgH116-2.htm

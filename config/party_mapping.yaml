@@ -1,0 +1,111 @@
+# =====================================================================
+# Normalisation des étiquettes de parti et de rôle institutionnel.
+# Objectif : rendre comparables des désignations hétérogènes (FR/US)
+# en familles analytiques stables, indispensables pour le contrôle
+# partisan (test de H4) et pour la comparaison inter-pays.
+#
+# Les "familles" ne sont PAS un alignement politique fin entre pays :
+# elles servent à neutraliser le bruit de désignation. L'axe
+# gauche/droite reste une approximation à discuter dans le mémoire.
+# =====================================================================
+
+# --- Familles de partis (valeurs cibles normalisées) ---
+# gauche_radicale | gauche | ecologiste | centre | droite | droite_radicale | gouvernement | autre
+
+partis:
+  FR:
+    # groupes 16e/17e législature + Sénat
+    "Écolo-NUPES": ecologiste
+    "Ecolo-NUPES": ecologiste
+    "Écologiste": ecologiste
+    "Écologiste et social": ecologiste
+    "GDR": gauche_radicale
+    "LFI": gauche_radicale
+    "LFI-NUPES": gauche_radicale
+    "La France insoumise": gauche_radicale
+    "SOC": gauche
+    "Socialistes": gauche
+    "Socialiste": gauche
+    "RDSE": centre
+    "SER": gauche
+    "Ecologiste Solidarite Territoires": ecologiste
+    "RE": centre
+    "Renaissance": centre
+    "Dem": centre
+    "Démocrate": centre
+    "MODEM": centre
+    "Union Centriste": centre
+    "HOR": centre
+    "Horizons": centre
+    "LIOT": centre
+    "LR": droite
+    "Les Républicains": droite
+    "RN": droite_radicale
+    "Rassemblement national": droite_radicale
+    # ── Groupes actuels (noms complets) ──
+    "SER": gauche
+    "Socialistes et apparentés": gauche
+    "Les Républicains": droite
+    "Droite Républicaine": droite
+    "Union des droites pour la République": droite
+    "Rassemblement National": droite_radicale
+    "UC": centre
+    "Ensemble pour la République": centre
+    "Les Démocrates": centre
+    "Horizons & Indépendants": centre
+    "Les Indépendants": centre
+    "Libertés, Indépendants, Outre-mer et Territoires": centre
+    "RI": centre
+    "RDPI": centre
+    "C": centre
+    "RDSE": centre
+    "La France insoumise - Nouveau Front Populaire": gauche_radicale
+    "CRCE": gauche_radicale
+    "CRCE-K": gauche_radicale
+    "Gauche Démocrate et Républicaine": gauche_radicale
+    "CRARS": gauche_radicale
+    "Écologiste et Social": ecologiste
+    "GEST": ecologiste
+    "Non inscrit": autre
+    "NI": autre
+    # ── Groupes historiques (ODSEN couvre 1945-présent) ──
+    "RPR": droite
+    "U.D.R.": droite
+    "U.N.R.": droite
+    "U.R.E.I.": droite
+    "C.N.I.P.": droite
+    "R.I.A.S.": droite
+    "RPCD": droite
+    "RP": droite
+    "G.D.": gauche
+    "G.D.S.R.G.": gauche
+    "R.D.E.": centre
+    "U.C.D.P.": centre
+    "MRP": centre
+  US:
+    "D": gauche            # Democrat -> proxy "gauche" (à discuter)
+    "Democrat": gauche
+    "Democratic": gauche
+    "R": droite            # Republican -> proxy "droite" (à discuter)
+    "Republican": droite
+    "I": autre
+    "Independent": autre
+
+# --- Rôles institutionnels (valeurs cibles normalisées) ---
+# presidence | rapporteur | gouvernement | parlementaire | autre
+
+roles:
+  FR:
+    presidence: presidence            # "M. le président", "Mme la présidente"
+    rapporteur: rapporteur
+    ministre: gouvernement
+    secretaire_etat: gouvernement
+    depute: parlementaire
+    senateur: parlementaire
+  US:
+    speaker: presidence               # "The SPEAKER pro tempore"
+    presiding_officer: presidence
+    chair: rapporteur                 # floor manager (chair of committee)
+    ranking_member: rapporteur        # contre-rapporteur de fait
+    representative: parlementaire
+    senator: parlementaire

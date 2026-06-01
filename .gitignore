@@ -1,0 +1,20 @@
+# Bruts téléchargés (régénérables via src/fetch.py) — ne pas versionner
+data/raw/
+
+# Secrets : ne JAMAIS committer de clé API
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Outils / OS
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Checkpoint de reprise de classify.py (régénérable)
+data/processed/.classify_checkpoint.jsonl
